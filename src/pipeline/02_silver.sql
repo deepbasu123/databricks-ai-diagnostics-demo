@@ -81,6 +81,7 @@ extracted AS (
           "type": "json_schema",
           "json_schema": {
             "name": "fault_extraction",
+            "strict": true,
             "schema": {
               "type": "object",
               "properties": {
@@ -91,7 +92,8 @@ extracted AS (
                 "root_cause":    {"type": "string"},
                 "resolution":    {"type": "string"}
               },
-              "strict": true
+              "required": ["error_code","charger_model","category","symptom","root_cause","resolution"],
+              "additionalProperties": false
             }
           }
         }'

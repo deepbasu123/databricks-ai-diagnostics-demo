@@ -6,7 +6,6 @@ resources:
       target: ${var.schema}
       serverless: true
       channel: CURRENT
-      photon: true
       configuration:
         source_volume: /Volumes/${var.catalog}/${var.schema}/raw
         model_endpoint: ${var.model_endpoint}

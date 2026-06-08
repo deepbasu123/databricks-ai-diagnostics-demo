@@ -10,7 +10,7 @@ Everything is synthetic and generated in this repo, so it's safe to run anywhere
 
 - **Ingesting unstructured documents** as raw bytes and parsing them with the built-in `ai_parse_document` function.
 - **Turning documents into structured rows** with `ai_query` and a strict JSON schema (no fragile regex).
-- **A clean medallion** built with Lakeflow Declarative Pipelines: streaming tables, materialized views, and data-quality expectations.
+- **A clean medallion** built with Lakeflow Declarative Pipelines (formerly Delta Live Tables): streaming tables, materialized views, and data-quality expectations.
 - **Joining the two worlds**: the gold layer combines the official error-code catalogue with what technicians actually saw and did in the field.
 
 ## Architecture
@@ -30,8 +30,8 @@ Everything is synthetic and generated in this repo, so it's safe to run anywhere
 
 ## Prerequisites
 
-- A Unity Catalog enabled workspace with **serverless** compute available.
-- **Foundation Model APIs** available in your region (the `ai_parse_document` and `ai_query` functions use them). Check the AI functions region list if you're unsure.
+- A Unity Catalog enabled workspace. This demo runs on **serverless** compute (the pipeline is serverless).
+- The **AI functions** (`ai_parse_document`, `ai_query`) available in your region. They power the document parsing and the LLM field extraction. Check the AI functions region list if you're unsure.
 - `CREATE SCHEMA` and `CREATE VOLUME` on a catalog you can use.
 - The [Databricks CLI](https://docs.databricks.com/dev-tools/cli/) configured for your workspace.
 
@@ -65,7 +65,7 @@ SELECT * FROM YOUR_CATALOG.ai_diagnostics_demo.gold_diagnostics_knowledge;
 -- Which faults happen most and how long they take to resolve
 SELECT * FROM YOUR_CATALOG.ai_diagnostics_demo.gold_fault_summary ORDER BY event_count DESC;
 
--- See the raw extraction: text parsed from each PDF + the structured fields
+-- The structured fields extracted from each PDF service report
 SELECT _source_file, error_code, charger_model, root_cause, resolution
 FROM YOUR_CATALOG.ai_diagnostics_demo.silver_document_diagnostics;
 ```
@@ -96,6 +96,6 @@ scripts/generate_sample_data.py    regenerates the synthetic data
 
 ## A couple of notes
 
-- `ai_parse_document` runs on serverless and supports PDF, Office docs, and images, with limits of 100 MB and 500 pages per file.
-- LLM extraction is probabilistic. For anything safety-critical, validate the extracted fields (the function can also return confidence scores) before treating them as ground truth.
-- The AI functions are billed per token via the Foundation Model APIs, so the cost scales with how many documents you process.
+- `ai_parse_document` supports PDF, Office docs, and images, with limits of 100 MB and 500 pages per file. It runs on serverless or Databricks Runtime 17.3+.
+- LLM extraction is probabilistic. For anything safety-critical, validate the extracted fields before treating them as ground truth. (`ai_parse_document` also returns a per-element confidence score you can use as a quality signal.)
+- These AI functions are billed usage under the `AI_FUNCTIONS` SKU (`ai_query` per token, `ai_parse_document` per page), so cost scales with how many documents you process.
