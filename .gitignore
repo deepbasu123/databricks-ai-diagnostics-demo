@@ -1,0 +1,12 @@
+# Databricks Asset Bundle build artifacts
+.databricks/
+*.tfstate
+*.tfstate.backup
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store

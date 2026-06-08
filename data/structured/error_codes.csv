@@ -1,0 +1,11 @@
+error_code,description,severity,category,recommended_action
+E-1001,Ground fault detected on output,Critical,electrical,"Isolate unit, inspect cabling and RCD"
+E-1010,Overcurrent on charging port,Critical,electrical,Check connector and power module
+E-2003,"Module over-temperature, derating active",High,thermal,"Clean air filters, check fans"
+E-2008,Coolant pump fault,High,thermal,Inspect coolant loop and pump
+E-3002,CAN bus communication timeout,Medium,firmware,"Restart controller, update firmware"
+E-3015,OCPP backend disconnected,Medium,firmware,Verify network and OCPP endpoint
+E-4001,Connector lock actuator jammed,Medium,mechanical,Inspect and lubricate lock actuator
+E-4007,Cable insulation resistance low,High,electrical,Replace charging cable assembly
+E-5004,Payment terminal unresponsive,Low,firmware,Reboot payment module
+E-5010,Display backlight failure,Low,mechanical,Replace HMI display unit

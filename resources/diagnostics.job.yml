@@ -1,0 +1,20 @@
+resources:
+  jobs:
+    diagnostics_demo:
+      name: "[${bundle.target}] ai-diagnostics-lakehouse demo"
+      tasks:
+        # Step 1: create the schema + volume and load the sample data into it.
+        - task_key: load_sample_data
+          notebook_task:
+            notebook_path: ../src/setup/load_sample_data.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              bundle_root: ${workspace.file_path}
+
+        # Step 2: run the bronze -> silver -> gold pipeline.
+        - task_key: run_pipeline
+          depends_on:
+            - task_key: load_sample_data
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.diagnostics_pipeline.id}

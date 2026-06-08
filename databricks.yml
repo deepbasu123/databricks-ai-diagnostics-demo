@@ -1,0 +1,28 @@
+bundle:
+  name: ai-diagnostics-lakehouse
+
+# -----------------------------------------------------------------------------
+# Variables you can override at deploy time:
+#   databricks bundle deploy -t dev --var="catalog=my_catalog"
+# -----------------------------------------------------------------------------
+variables:
+  catalog:
+    description: Existing Unity Catalog to build the demo in (you need CREATE SCHEMA on it).
+    default: main
+  schema:
+    description: Schema the demo creates and writes all tables into.
+    default: ai_diagnostics_demo
+  model_endpoint:
+    description: Foundation Model API endpoint used to extract fields from documents.
+    default: databricks-meta-llama-3-3-70b-instruct
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+  prod:
+    mode: production

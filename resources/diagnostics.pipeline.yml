@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    diagnostics_pipeline:
+      name: "[${bundle.target}] ai-diagnostics-lakehouse"
+      catalog: ${var.catalog}
+      target: ${var.schema}
+      serverless: true
+      channel: CURRENT
+      photon: true
+      configuration:
+        source_volume: /Volumes/${var.catalog}/${var.schema}/raw
+        model_endpoint: ${var.model_endpoint}
+      libraries:
+        - file:
+            path: ../src/pipeline/01_bronze.sql
+        - file:
+            path: ../src/pipeline/02_silver.sql
+        - file:
+            path: ../src/pipeline/03_gold.sql

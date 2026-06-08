@@ -1,0 +1,41 @@
+device_id,model,site,install_date,firmware_version
+CHG-1001,VoltEdge DC-150,Northgate Plaza,2023-10-09,2.5.0
+CHG-1002,VoltEdge DC-350,Westfield Depot,2023-04-15,3.1.2
+CHG-1003,VoltEdge DC-150,Lakeview Service Centre,2023-02-02,2.4.1
+CHG-1004,VoltEdge DC-150,Airport P3,2023-08-27,3.1.2
+CHG-1005,PulseCharge AC-22,Northgate Plaza,2024-07-28,2.5.0
+CHG-1006,PulseCharge AC-22,Lakeview Service Centre,2023-08-14,3.0.0
+CHG-1007,PulseCharge AC-22,Riverside Mall,2023-01-07,2.5.0
+CHG-1008,AmpRapid 180,Central Station,2023-10-12,2.5.0
+CHG-1009,VoltEdge DC-350,Central Station,2023-04-15,2.4.1
+CHG-1010,AmpRapid 180,Harbour Point,2024-01-03,2.5.3
+CHG-1011,PulseCharge AC-22,Riverside Mall,2023-02-14,3.0.0
+CHG-1012,PulseCharge AC-22,Harbour Point,2024-01-23,2.4.1
+CHG-1013,PulseCharge AC-22,Riverside Mall,2024-10-05,3.1.2
+CHG-1014,AmpRapid 60,Airport P3,2023-03-13,2.4.1
+CHG-1015,VoltEdge DC-350,Riverside Mall,2023-03-23,2.5.0
+CHG-1016,VoltEdge DC-150,Lakeview Service Centre,2023-10-12,3.0.0
+CHG-1017,AmpRapid 60,Westfield Depot,2024-01-15,2.5.3
+CHG-1018,VoltEdge DC-350,Riverside Mall,2024-11-30,2.4.1
+CHG-1019,PulseCharge AC-22,Westfield Depot,2024-06-30,2.5.0
+CHG-1020,VoltEdge DC-350,Highway 1 Rest Stop,2024-01-24,2.5.3
+CHG-1021,PulseCharge AC-22,Airport P3,2023-11-29,2.4.1
+CHG-1022,VoltEdge DC-350,Northgate Plaza,2023-11-20,3.0.0
+CHG-1023,AmpRapid 60,Harbour Point,2023-08-05,3.1.2
+CHG-1024,AmpRapid 60,Airport P3,2024-11-02,3.0.0
+CHG-1025,AmpRapid 180,Highway 1 Rest Stop,2023-05-27,2.5.3
+CHG-1026,VoltEdge DC-350,Airport P3,2024-07-28,3.1.2
+CHG-1027,AmpRapid 60,Lakeview Service Centre,2024-08-20,3.0.0
+CHG-1028,AmpRapid 60,Airport P3,2023-05-22,3.1.2
+CHG-1029,AmpRapid 180,Harbour Point,2023-02-18,2.4.1
+CHG-1030,VoltEdge DC-350,Westfield Depot,2024-11-27,3.0.0
+CHG-1031,PulseCharge AC-22,Harbour Point,2024-01-30,3.0.0
+CHG-1032,PulseCharge AC-22,Highway 1 Rest Stop,2024-06-25,2.5.3
+CHG-1033,PulseCharge AC-22,Northgate Plaza,2024-11-27,2.4.1
+CHG-1034,PulseCharge AC-22,Riverside Mall,2024-10-18,2.5.3
+CHG-1035,VoltEdge DC-150,Riverside Mall,2024-03-21,2.5.0
+CHG-1036,AmpRapid 180,Northgate Plaza,2023-09-27,3.1.2
+CHG-1037,VoltEdge DC-350,Harbour Point,2024-10-02,2.5.3
+CHG-1038,PulseCharge AC-22,Airport P3,2023-06-06,2.5.3
+CHG-1039,VoltEdge DC-350,Northgate Plaza,2024-09-05,2.5.3
+CHG-1040,AmpRapid 180,Northgate Plaza,2023-04-25,2.5.3
